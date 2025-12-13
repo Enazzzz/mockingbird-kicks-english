@@ -18,10 +18,6 @@ class ShopManager {
     }
 
     createProductCard(product) {
-        const enhancedTooltip = product.extendedAnalysis ?
-            `${product.price_desc}<br><br><strong>Literary Insight:</strong> ${product.extendedAnalysis.symbolism.split('. ')[0]}.` :
-            product.price_desc;
-
         return `
             <div class="product-card">
                 <a href="product-${product.id}.html" class="product-link">
@@ -29,13 +25,10 @@ class ShopManager {
                     <h3 class="product-name">${product.name}</h3>
                     <p class="character-name">${product.character}</p>
                     <p class="price tooltip">${product.price}
-                        <span class="tooltip-text">${enhancedTooltip}</span>
+                        <span class="tooltip-text">${product.price_desc}</span>
                     </p>
                 </a>
-                <div class="card-actions">
-                    <a href="product-${product.id}.html" class="view-details-btn">View Details</a>
-                    <button class="analysis-btn" data-product="${product.id}">Extended Analysis</button>
-                </div>
+                <a href="product-${product.id}.html" class="view-details-btn">View Details</a>
             </div>
         `;
     }
@@ -100,14 +93,6 @@ class ShopManager {
     }
 
     setupModalFunctionality() {
-        // Analysis modal
-        document.addEventListener('click', (e) => {
-            if (e.target.classList.contains('analysis-btn')) {
-                const productId = e.target.dataset.product;
-                this.openAnalysisModal(productId);
-            }
-        });
-
         // Compare modal
         const compareBtn = document.getElementById('compare-btn');
         if (compareBtn) {
@@ -117,61 +102,6 @@ class ShopManager {
         }
     }
 
-    openAnalysisModal(productId) {
-        const product = products.find(p => p.id === productId);
-        if (!product || !product.extendedAnalysis) {
-            alert('Extended analysis coming soon for this character!');
-            return;
-        }
-
-        const modal = document.createElement('div');
-        modal.className = 'analysis-modal-overlay';
-        modal.innerHTML = `
-            <div class="analysis-modal">
-                <button class="close-modal">&times;</button>
-                <div class="analysis-modal-header">
-                    <img src="${product.image}" alt="${product.name}" class="analysis-modal-img"/>
-                    <h2 class="analysis-modal-title">${product.name}</h2>
-                    <p class="analysis-modal-character">${product.character}</p>
-                    <p class="analysis-modal-price">${product.price}</p>
-                </div>
-                <div class="analysis-modal-content">
-                    <div class="analysis-section">
-                        <h3>Literary Symbolism</h3>
-                        <p>${product.extendedAnalysis.symbolism}</p>
-                    </div>
-                    <div class="analysis-section">
-                        <h3>Character Development</h3>
-                        <p>${product.extendedAnalysis.characterArc}</p>
-                    </div>
-                    <div class="analysis-section">
-                        <h3>Social Commentary</h3>
-                        <p>${product.extendedAnalysis.socialCommentary}</p>
-                    </div>
-                    <div class="analysis-section">
-                        <h3>Notable Quotes</h3>
-                        <div class="quotes-section">
-                            ${product.quotes.map(quote => `<div class="quote-item">${quote}</div>`).join('')}
-                        </div>
-                    </div>
-                </div>
-            </div>
-        `;
-
-        document.body.appendChild(modal);
-
-        // Close modal functionality
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal || e.target.classList.contains('close-modal')) {
-                modal.remove();
-            }
-        });
-
-        // Prevent closing when clicking inside modal content
-        modal.querySelector('.analysis-modal').addEventListener('click', (e) => {
-            e.stopPropagation();
-        });
-    }
 
     openComparisonModal() {
         const modal = document.createElement('div');

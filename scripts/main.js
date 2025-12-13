@@ -16,17 +16,7 @@ const products = [
       styleNotes: "Simple brown laces, scuff-resistant toes"
     },
     moralityType: "complex",
-    category: "finch",
-    extendedAnalysis: {
-      symbolism: "The oxfords represent Scout's grounded perspective and rejection of traditional gender roles. Like Scout herself, these shoes are practical rather than ornamental, suggesting her preference for authenticity over appearance.",
-      characterArc: "From wide-eyed innocence to moral awareness, Scout's shoes reflect her growth from childhood curiosity to adolescent understanding of Maycomb's complexities.",
-      socialCommentary: "The modest pricing underscores the Finch family's respectable poverty, highlighting class distinctions in a stratified Southern society."
-    },
-    quotes: [
-      "\"I was not so sure, but Jem told me I was being a girl, that girls always imagined things, that's why other people hated them so...\"",
-      "\"Atticus, he was real nice. Most people are, Scout, when you finally see them.\"",
-      "\"I think there's just one kind of folks. Folks.\""
-    ]
+    category: "finch"
   },
   {
     id: "atticus",
@@ -42,17 +32,7 @@ const products = [
       bestFor: "Work, courtroom appearances, daily life",
       materials: "Full-grain leather, durable stitching",
       styleNotes: "Unadorned, medium-brown finish."
-    },
-    extendedAnalysis: {
-      symbolism: "The brogues represent Atticus's principled stance and moral clarity. Their classic design suggests timeless values, while the quality materials reflect his intellectual and ethical substance.",
-      characterArc: "Atticus remains constant throughout the novel, serving as the moral center. His shoes, like his character, are reliable and unchanging in their commitment to justice.",
-      socialCommentary: "The moderate pricing reflects Atticus's rejection of material excess, prioritizing character over wealth in a society obsessed with social status."
-    },
-    quotes: [
-      "\"You never really understand a person until you consider things from his point of view... until you climb into his skin and walk around in it.\"",
-      "\"The one thing that doesn't abide by majority rule is a person's conscience.\"",
-      "\"I wanted you to see what real courage is, instead of getting the idea that courage is a man with a gun in his hand.\""
-    ]
+    }
   },
   {
     id: "jem",
@@ -68,17 +48,7 @@ const products = [
       bestFor: "Running, sports, school",
       materials: "Canvas, rubber sole",
       styleNotes: "Classic white with blue trim."
-    },
-    extendedAnalysis: {
-      symbolism: "The sneakers represent Jem's youthful energy and transition to maturity. Their casual design suggests his playful nature, while the reliable construction hints at his emerging sense of responsibility.",
-      characterArc: "Jem evolves from a typical boy fascinated by Boo Radley to a young man grappling with injustice. His sneakers reflect this journey from childhood adventure to adolescent understanding.",
-      socialCommentary: "The balanced pricing highlights the Finch family's middle-class values, allowing children freedom to grow while maintaining moral guidance in a changing society."
-    },
-    quotes: [
-      "\"I just hope Jem'll come down and sit with me for a while.\"",
-      "\"Scout, it's nothing but a old Negro.\"",
-      "\"I think I'm beginning to understand why Boo Radley's stayed shut up in the house all this time... it's because he wants to stay inside.\""
-    ]
+    }
   },
   {
     id: "bob",
@@ -94,17 +64,7 @@ const products = [
       bestFor: "Rough terrain, odd jobs (in theory)",
       materials: "Cracked faux-leather, frayed laces",
       styleNotes: "Visible scuffs, stained uppers."
-    },
-    extendedAnalysis: {
-      symbolism: "The dilapidated boots represent Bob's moral decay and rejection of societal values. Their worn condition suggests his deliberate embrace of degradation over personal improvement.",
-      characterArc: "Bob Ewell represents the dangers of unchecked prejudice and moral decay. His boots, like his character, deteriorate over time, reflecting his descent into violence and hatred.",
-      socialCommentary: "The minimal cost highlights the cycle of poverty and ignorance that traps individuals like Bob, who blame society rather than taking responsibility for their actions."
-    },
-    quotes: [
-      "\"I just hope that Jem Finch will be at home if they get back.\"",
-      "\"I seen that black nigger yonder ruttin' on my Mayella!\"",
-      "\"Scout Finch... I'll get you yet.\""
-    ]
+    }
   },
   {
     id: "walter",
@@ -120,17 +80,7 @@ const products = [
       bestFor: "Farm work, school",
       materials: "Simple leather, reinforced sole",
       styleNotes: "Neatly polished, economical styling."
-    },
-    extendedAnalysis: {
-      symbolism: "The workman's shoes represent honest labor and quiet dignity. Their sturdy construction suggests the Cunninghams' connection to the land and their value of hard work over material excess.",
-      characterArc: "Walter represents the honorable poor. His shoes, like his family, maintain dignity despite hardship, contrasting with characters who embrace degradation.",
-      socialCommentary: "The affordable yet well-maintained design highlights class distinctions, showing how some families preserve self-respect despite economic hardship."
-    },
-    quotes: [
-      "\"Say it, Scout.\"",
-      "\"I don't know.\"",
-      "\"Walter looked like he had been raised on fish food.\""
-    ]
+    }
   },
   {
     id: "caroline",
@@ -146,17 +96,7 @@ const products = [
       bestFor: "Teaching, formal events",
       materials: "Patent leather, delicate heel",
       styleNotes: "Shiny white, decorative pin."
-    },
-    extendedAnalysis: {
-      symbolism: "The pinned pumps represent Miss Caroline's Northern sophistication and idealism. Their delicate construction suggests her fragility in Maycomb's harsh social environment.",
-      characterArc: "Miss Caroline begins with educational idealism but learns the complexities of Southern poverty and prejudice. Her shoes reflect her journey from theory to practical understanding.",
-      socialCommentary: "The slightly elevated price highlights regional and class differences, showing how Northern educational theories clash with Southern realities."
-    },
-    quotes: [
-      "\"You must be the little girl I wrote to.\"",
-      "\"He's nothing but a Cunningham.\"",
-      "\"Now you tell your father not to teach you any more. It's best to begin reading with a fresh mind.\""
-    ]
+    }
   }
 ];
 
