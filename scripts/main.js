@@ -128,8 +128,6 @@ function createProductCard(product) {
 // Make products globally available for cart module
 window.products = products;
 
-// Legacy cart variable for backward compatibility (will be removed)
-let cart = [];
 
 
 // Main Application Entry Point
@@ -145,25 +143,16 @@ document.addEventListener('DOMContentLoaded', () => {
     window.shopManager = new ShopManager();
   }
 
-  // Add to cart event listeners (for product pages)
-  document.addEventListener('click', (e) => {
-    if (e.target.classList.contains('add-to-cart-btn')) {
-      const productId = e.target.dataset.product;
-      window.cartManager.addToCart(productId, e.target);
-    }
-  });
 });
 
 // Add to cart event listeners
 document.addEventListener('click', (e) => {
   if (e.target.classList.contains('add-to-cart-btn')) {
     const productId = e.target.dataset.product;
-    addToCart(productId, e.target);
-  }
-
-  if (e.target.classList.contains('analysis-btn')) {
-    const productId = e.target.dataset.product;
-    openAnalysisModal(productId);
+    // Use the cart manager instance
+    if (window.cartManager) {
+      window.cartManager.addToCart(productId, e.target);
+    }
   }
 });
 
@@ -290,141 +279,7 @@ function openComparisonModal() {
   });
 }
 
-function openAnalysisModal(productId) {
-  const product = products.find(p => p.id === productId);
-  if (!product || !product.extendedAnalysis) {
-    // Fallback for products without extended analysis
-    alert('Extended analysis coming soon for this character!');
-    return;
-  }
 
-  const modal = document.createElement('div');
-  modal.className = 'analysis-modal-overlay';
-  modal.innerHTML = `
-    <div class="analysis-modal">
-      <button class="close-modal">&times;</button>
-      <div class="analysis-modal-header">
-        <img src="${product.image}" alt="${product.name}" class="analysis-modal-img"/>
-        <h2 class="analysis-modal-title">${product.name}</h2>
-        <p class="analysis-modal-character">${product.character}</p>
-        <p class="analysis-modal-price">${product.price}</p>
-      </div>
-      <div class="analysis-modal-content">
-        <div class="analysis-section">
-          <h3>Literary Symbolism</h3>
-          <p>${product.extendedAnalysis.symbolism}</p>
-        </div>
-        <div class="analysis-section">
-          <h3>Character Development</h3>
-          <p>${product.extendedAnalysis.characterArc}</p>
-        </div>
-        <div class="analysis-section">
-          <h3>Social Commentary</h3>
-          <p>${product.extendedAnalysis.socialCommentary}</p>
-        </div>
-        <div class="analysis-section">
-          <h3>Notable Quotes</h3>
-          <div class="quotes-section">
-            ${product.quotes.map(quote => `<div class="quote-item">${quote}</div>`).join('')}
-          </div>
-        </div>
-      </div>
-    </div>
-  `;
-
-  document.body.appendChild(modal);
-
-  // Close modal functionality
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal || e.target.classList.contains('close-modal')) {
-      modal.remove();
-    }
-  });
-
-  // Prevent closing when clicking inside modal content
-  modal.querySelector('.analysis-modal').addEventListener('click', (e) => {
-    e.stopPropagation();
-  });
-}
-
-// Enhanced Navigation with Scroll Effects
-function initEnhancedNavigation() {
-  const nav = document.querySelector('.site-nav');
-  const navBrand = document.querySelector('.nav-brand h2');
-  let lastScrollTop = 0;
-
-  // Add scroll-based navigation effects
-  window.addEventListener('scroll', () => {
-    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-
-    // Add scrolled class for background changes
-    if (scrollTop > 50) {
-      nav.classList.add('scrolled');
-    } else {
-      nav.classList.remove('scrolled');
-    }
-
-    // Update active navigation link based on scroll position
-    updateActiveNavLink(scrollTop);
-
-    lastScrollTop = scrollTop;
-  });
-
-  // Enhanced brand click animation
-  if (navBrand) {
-    navBrand.addEventListener('click', () => {
-      navBrand.style.animation = 'none';
-      setTimeout(() => {
-        navBrand.style.animation = 'pulse 0.6s ease';
-      }, 10);
-    });
-  }
-
-  // Smooth scroll to sections with offset for fixed nav
-  document.querySelectorAll('a[href^="#"]').forEach(link => {
-    link.addEventListener('click', (e) => {
-      const href = link.getAttribute('href');
-      if (href === '#') return;
-
-      e.preventDefault();
-      const targetId = href.substring(1);
-      const targetElement = document.getElementById(targetId);
-
-      if (targetElement) {
-        const offsetTop = targetElement.offsetTop - 80; // Account for fixed nav
-        window.scrollTo({
-          top: offsetTop,
-          behavior: 'smooth'
-        });
-      }
-    });
-  });
-}
-
-function updateActiveNavLink(scrollTop) {
-  const sections = document.querySelectorAll('main, section');
-  const navLinks = document.querySelectorAll('.nav-link');
-
-  let currentSection = '';
-
-  sections.forEach(section => {
-    const sectionTop = section.offsetTop - 100;
-    const sectionHeight = section.offsetHeight;
-
-    if (scrollTop >= sectionTop && scrollTop < sectionTop + sectionHeight) {
-      currentSection = section.id || section.className.split(' ')[0];
-    }
-  });
-
-  // Remove active class from all links
-  navLinks.forEach(link => link.classList.remove('active'));
-
-  // Add active class to current section link
-  const currentLink = document.querySelector(`.nav-link[href*="${currentSection}"]`);
-  if (currentLink) {
-    currentLink.classList.add('active');
-  }
-}
 
 // Add pulse animation for brand click
 const style = document.createElement('style');
@@ -437,104 +292,6 @@ style.textContent = `
 `;
 document.head.appendChild(style);
 
-// Cart Display and Management
-function initCart() {
-  const cartIcon = document.getElementById('cart-icon');
-  const cartModal = document.getElementById('cart-modal');
-  const closeCart = document.getElementById('close-cart');
-  const checkoutBtn = document.getElementById('checkout-btn');
-
-  // Initialize cart count on load
-  updateCartCount();
-
-  // Open cart modal
-  if (cartIcon) {
-    cartIcon.addEventListener('click', () => {
-      updateCartDisplay();
-      cartModal.classList.add('show');
-    });
-  }
-
-  // Close cart modal
-  if (closeCart) {
-    closeCart.addEventListener('click', () => {
-      cartModal.classList.remove('show');
-    });
-  }
-
-  // Close cart when clicking overlay
-  if (cartModal) {
-    cartModal.addEventListener('click', (e) => {
-      if (e.target === cartModal) {
-        cartModal.classList.remove('show');
-      }
-    });
-  }
-
-  // Checkout button (mock functionality)
-  if (checkoutBtn) {
-    checkoutBtn.addEventListener('click', () => {
-      if (cart.length === 0) {
-        alert('Your cart is empty!');
-        return;
-      }
-
-      alert(`Checkout functionality would process ${cart.length} items for $${calculateCartTotal().toFixed(2)}`);
-    });
-  }
-}
-
-function updateCartDisplay() {
-  const cartItems = document.getElementById('cart-items');
-  const cartTotal = document.getElementById('cart-total');
-
-  if (!cartItems || !cartTotal) return;
-
-  if (cart.length === 0) {
-    cartItems.innerHTML = '<p class="empty-cart">Your cart is empty</p>';
-    cartTotal.textContent = '0.00';
-    return;
-  }
-
-  const cartHTML = cart.map((item, index) => `
-    <div class="cart-item">
-      <img src="${item.image}" alt="${item.name}" />
-      <div class="cart-item-info">
-        <div class="cart-item-name">${item.name}</div>
-        <div class="cart-item-character">${item.character}</div>
-        <div class="cart-item-price">${item.price}</div>
-      </div>
-      <button class="remove-item" data-index="${index}" title="Remove item">&times;</button>
-    </div>
-  `).join('');
-
-  cartItems.innerHTML = cartHTML;
-  cartTotal.textContent = calculateCartTotal().toFixed(2);
-
-  // Add remove button event listeners
-  document.querySelectorAll('.remove-item').forEach(btn => {
-    btn.addEventListener('click', (e) => {
-      const index = parseInt(e.target.dataset.index);
-      removeFromCart(index);
-    });
-  });
-}
-
-function removeFromCart(index) {
-  if (index >= 0 && index < cart.length) {
-    cart.splice(index, 1);
-    updateCartCount();
-    updateCartDisplay();
-    showCartNotification('Item removed from cart');
-  }
-}
-
-function calculateCartTotal() {
-  return cart.reduce((total, item) => {
-    const price = parseFloat(item.price.replace('$', ''));
-    return total + price;
-  }, 0);
-}
 
 
 
