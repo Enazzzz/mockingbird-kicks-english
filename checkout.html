@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Finch Footwear</title>
+    <meta name="description" content="Checkout time!">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="site-nav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h2>Finch Footwear</h2>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="shop.html" class="nav-link">Shop</a>
+                <a href="about.html" class="nav-link">About</a>
+                <div class="cart-icon" id="cart-icon">
+                    <span class="cart-count" id="cart-count">0</span>
+                    🛒
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="checkout-main">
+        <div class="checkout-container">
+            <div class="checkout-message">
+                <h1 class="checkout-title">Checkout Time! 🛒</h1>
+                <div class="checkout-content">
+                    <p class="checkout-text">
+                        uhh there is no checkout buuuuuttt you should check out <strong>this!</strong>
+                    </p>
+                    <div class="robotics-button-container">
+                        <a href="https://www.hotwire.robotics" target="_blank" class="robotics-button">
+                            🚀 Hotwire Robotics 🚀
+                            <span class="button-subtitle">The Future of Tech!</span>
+                        </a>
+                    </div>
+                    <p class="checkout-note">
+                        Thanks for exploring Finch Footwear! While we don't actually sell shoes (this is just a literary analysis project),
+                        we hope you enjoyed the journey through Harper Lee's masterpiece.
+                    </p>
+                    <div class="back-links">
+                        <a href="shop.html" class="back-link">← Back to Shop</a>
+                        <a href="index.html" class="home-link">Home</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-text">
+                <p>&copy; 2025 Finch Footwear | Literary Analysis Project for English Class</p>
+                <p class="footer-reflection">
+                    "The one thing that doesn't abide by majority rule is a person's conscience."
+                    <br>— Atticus Finch, <em>To Kill a Mockingbird</em>
+                </p>
+                <p class="project-purpose">
+                    This interactive website transforms traditional literary analysis into an engaging digital experience,
+                    exploring how everyday objects can symbolize deeper social and moral realities in Harper Lee's masterpiece.
+                </p>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="about.html">About</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart notification -->
+    <div class="cart-notification" id="cart-notification">
+        <span id="cart-message"></span>
+    </div>
+
+    <script src="scripts/modules/cart.js"></script>
+    <script src="scripts/modules/navigation.js"></script>
+    <script src="scripts/main.js"></script>
+</body>
+</html>

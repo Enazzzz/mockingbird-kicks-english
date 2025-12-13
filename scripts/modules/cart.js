@@ -188,7 +188,8 @@ class CartManager {
             return;
         }
 
-        alert(`Checkout functionality would process ${this.cart.length} items for $${this.calculateTotal().toFixed(2)}`);
+        // Redirect to the funny checkout page!
+        window.location.href = 'checkout.html';
     }
 
     showNotification(message) {
