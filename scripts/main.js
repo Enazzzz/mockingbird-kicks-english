@@ -183,9 +183,10 @@ function createProductCard(product) {
   `;
 }
 
-// Inject product cards
-const grid = document.getElementById('products-grid');
-grid.innerHTML = products.map(createProductCard).join('');
+// Product injection moved to shop module
+
+// Make products globally available for cart module
+window.products = products;
 
 // Legacy cart variable for backward compatibility (will be removed)
 let cart = [];

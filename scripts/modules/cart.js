@@ -48,7 +48,32 @@ class CartManager {
     }
 
     addToCart(productId, buttonElement) {
-        const product = this.findProduct(productId);
+        // First try to find product in global products array
+        let product = this.findProduct(productId);
+
+        // If not found globally, try to extract from current page (for product pages)
+        if (!product && window.products) {
+            product = window.products.find(p => p.id === productId);
+        }
+
+        // If still not found, create a minimal product object from page data
+        if (!product) {
+            // Try to extract product data from the current page
+            const productName = document.querySelector('.product-title, .brand-title');
+            const productPrice = document.querySelector('.product-price, .price');
+            const productImage = document.querySelector('.product-image, .product-img');
+
+            if (productName && productPrice && productImage) {
+                product = {
+                    id: productId,
+                    name: productName.textContent.split('(')[0].trim(),
+                    price: productPrice.textContent.trim(),
+                    image: productImage.src,
+                    character: productName.textContent.split('(')[1]?.replace(')', '').trim() || 'Character'
+                };
+            }
+        }
+
         if (product) {
             this.cart.push(product);
 
