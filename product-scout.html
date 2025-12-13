@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scout's Practical Oxfords - Finch Footwear</title>
+    <meta name="description" content="Scout's practical oxfords represent her tomboyish curiosity and unpretentious worldview.">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="site-nav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h2>Finch Footwear</h2>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="shop.html" class="nav-link">Shop</a>
+                <a href="about.html" class="nav-link">About</a>
+                <div class="cart-icon" id="cart-icon">
+                    <span class="cart-count" id="cart-count">0</span>
+                    🛒
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="product-main">
+        <div class="product-container">
+            <div class="product-image-section">
+                <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?fit=crop&w=500&q=80" alt="Scout's Practical Oxfords" class="product-image"/>
+            </div>
+
+            <div class="product-info-section">
+                <h1 class="product-title">Scout's Practical Oxfords <span class="product-character">(Jean Louise Finch)</span></h1>
+                <p class="product-price">$38</p>
+                <p class="price-description">Practical, mid-range price to reflect Scout's sensible, modest upbringing.</p>
+
+                <div class="product-actions">
+                    <button class="add-to-cart-btn" data-product="scout">Add to Cart</button>
+                </div>
+
+                <div class="product-details">
+                    <h3>Design Rationale</h3>
+                    <p>Scout's sturdy oxford shoes symbolize her tomboyish nature and unpretentious worldview, qualities that define her character throughout Harper Lee's novel. The practical design reflects her active participation in childhood adventures and her willingness to challenge societal norms, particularly in her interactions with Boo Radley and her observations of racial injustice. The mid-range price point underscores the Finch family's modest but respectable social standing, neither extravagant nor impoverished, mirroring their position as respected members of Maycomb society who nonetheless face economic realities. These shoes embody Scout's journey from innocence to understanding, with their durable construction suggesting her resilience in the face of adversity and moral complexity. The simple, functional style alludes to her preference for authenticity over pretense, a trait that serves her well as she navigates the complexities of growing up in the American South.</p>
+
+                    <div class="product-specs">
+                        <h4>Product Details</h4>
+                        <ul>
+                            <li><strong>Best for:</strong> Playing outdoors, adventures, everyday wear</li>
+                            <li><strong>Materials:</strong> Leather upper, rubber sole</li>
+                            <li><strong>Style notes:</strong> Simple brown laces, scuff-resistant toes</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="back-to-shop">
+            <a href="shop.html" class="back-link">← Back to Collection</a>
+        </div>
+    </main>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal-overlay" id="cart-modal">
+        <div class="cart-modal">
+            <div class="cart-header">
+                <h3>Your Cart</h3>
+                <button class="close-cart" id="close-cart">&times;</button>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <p class="empty-cart">Your cart is empty</p>
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total: $<span id="cart-total">0.00</span></span>
+                </div>
+                <button class="checkout-btn" id="checkout-btn">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-text">
+                <p>&copy; 2025 Finch Footwear | Literary Analysis Project for English Class</p>
+                <p class="footer-reflection">
+                    "The one thing that doesn't abide by majority rule is a person's conscience."
+                    <br>— Atticus Finch, <em>To Kill a Mockingbird</em>
+                </p>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="about.html">About</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="scripts/modules/cart.js"></script>
+    <script src="scripts/modules/navigation.js"></script>
+    <script src="scripts/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Miss Caroline's Pinned Pumps - Finch Footwear</title>
+    <meta name="description" content="Miss Caroline's pristine pumps symbolize her outsider status and focus on appearances.">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="site-nav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h2>Finch Footwear</h2>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="shop.html" class="nav-link">Shop</a>
+                <a href="about.html" class="nav-link">About</a>
+                <div class="cart-icon" id="cart-icon">
+                    <span class="cart-count" id="cart-count">0</span>
+                    🛒
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="product-main">
+        <div class="product-container">
+            <div class="product-image-section">
+                <img src="https://images.unsplash.com/photo-1515378791036-0648a3ef77b2?fit=crop&w=500&q=80" alt="Miss Caroline's Pinned Pumps" class="product-image"/>
+            </div>
+
+            <div class="product-info-section">
+                <h1 class="product-title">Miss Caroline's Pinned Pumps <span class="product-character">(Miss Caroline)</span></h1>
+                <p class="product-price">$42</p>
+                <p class="price-description">Neat, slightly overpriced, prioritizing form over function.</p>
+
+                <div class="product-actions">
+                    <button class="add-to-cart-btn" data-product="caroline">Add to Cart</button>
+                </div>
+
+                <div class="product-details">
+                    <h3>Design Rationale</h3>
+                    <p>Miss Caroline's polished pumps symbolize her status as an outsider in Maycomb, emphasizing her Northern background and unfamiliarity with Southern customs. The pristine condition and slightly elevated price reflect her prioritization of appearances and educational theory over practical understanding of her students' lives. These shoes highlight her struggle to connect with Scout and the community, as seen in her inability to comprehend poverty and cultural differences. The delicate construction suggests Miss Caroline's fragility in the face of Maycomb's harsh realities, contrasting with the more resilient footwear of native residents. Though well-intentioned, her choice of impractical footwear mirrors her pedagogical approach—idealistic but disconnected from the lived experiences of her students. The decorative pin and shiny finish reveal her attempt to maintain Northern sophistication in a setting that demands adaptability and empathy.</p>
+
+                    <div class="product-specs">
+                        <h4>Product Details</h4>
+                        <ul>
+                            <li><strong>Best for:</strong> Teaching, formal events</li>
+                            <li><strong>Materials:</strong> Patent leather, delicate heel</li>
+                            <li><strong>Style notes:</strong> Shiny white, decorative pin.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="back-to-shop">
+            <a href="shop.html" class="back-link">← Back to Collection</a>
+        </div>
+    </main>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal-overlay" id="cart-modal">
+        <div class="cart-modal">
+            <div class="cart-header">
+                <h3>Your Cart</h3>
+                <button class="close-cart" id="close-cart">&times;</button>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <p class="empty-cart">Your cart is empty</p>
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total: $<span id="cart-total">0.00</span></span>
+                </div>
+                <button class="checkout-btn" id="checkout-btn">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-text">
+                <p>&copy; 2025 Finch Footwear | Literary Analysis Project for English Class</p>
+                <p class="footer-reflection">
+                    "The one thing that doesn't abide by majority rule is a person's conscience."
+                    <br>— Atticus Finch, <em>To Kill a Mockingbird</em>
+                </p>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="about.html">About</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="scripts/modules/cart.js"></script>
+    <script src="scripts/modules/navigation.js"></script>
+    <script src="scripts/main.js"></script>
+</body>
+</html>

@@ -3,10 +3,79 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Finch Footwear - Literary Analysis Through Fashion</title>
+    <meta name="description" content="Finch Footwear explores character symbolism in To Kill a Mockingbird through conceptual shoe designs.">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    
+    <nav class="site-nav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h2>Finch Footwear</h2>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link active">Home</a>
+                <a href="shop.html" class="nav-link">Shop</a>
+                <a href="about.html" class="nav-link">About</a>
+                <div class="cart-icon" id="cart-icon">
+                    <span class="cart-count" id="cart-count">0</span>
+                    🛒
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="site-header">
+        <h1 class="brand-title">Finch Footwear</h1>
+        <p class="tagline">Shoes that tell a story</p>
+        <p class="intro">
+            Finch Footwear is a conceptual online store crafted to explore character symbolism in Harper Lee's <em>To Kill a Mockingbird</em>. Each shoe represents a character, with its design and price chosen to reflect their personality, values, and social standing, serving as a literary analysis for academic purposes.
+        </p>
+
+        <a href="shop.html" class="cta">Shop the Collection</a>
+    </header>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal-overlay" id="cart-modal">
+        <div class="cart-modal">
+            <div class="cart-header">
+                <h3>Your Cart</h3>
+                <button class="close-cart" id="close-cart">&times;</button>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <p class="empty-cart">Your cart is empty</p>
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total: $<span id="cart-total">0.00</span></span>
+                </div>
+                <button class="checkout-btn" id="checkout-btn">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-text">
+                <p>&copy; 2025 Finch Footwear | Literary Analysis Project for English Class</p>
+                <p class="footer-reflection">
+                    "The one thing that doesn't abide by majority rule is a person's conscience."
+                    <br>— Atticus Finch, <em>To Kill a Mockingbird</em>
+                </p>
+                <p class="project-purpose">
+                    This interactive website transforms traditional literary analysis into an engaging digital experience,
+                    exploring how everyday objects can symbolize deeper social and moral realities in Harper Lee's masterpiece.
+                </p>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="about.html">About</a>
+            </div>
+        </div>
+    </footer>
+    <script src="scripts/modules/cart.js"></script>
+    <script src="scripts/modules/navigation.js"></script>
     <script src="scripts/main.js"></script>
 </body>
 </html>

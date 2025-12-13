@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jem's Everyday Sneakers - Finch Footwear</title>
+    <meta name="description" content="Jem's comfortable sneakers represent his youthful energy and transition from childhood innocence.">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="site-nav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h2>Finch Footwear</h2>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="shop.html" class="nav-link">Shop</a>
+                <a href="about.html" class="nav-link">About</a>
+                <div class="cart-icon" id="cart-icon">
+                    <span class="cart-count" id="cart-count">0</span>
+                    🛒
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="product-main">
+        <div class="product-container">
+            <div class="product-image-section">
+                <img src="https://images.unsplash.com/photo-1465101046530-73398c7f28ca?fit=crop&w=500&q=80" alt="Jem's Everyday Sneakers" class="product-image"/>
+            </div>
+
+            <div class="product-info-section">
+                <h1 class="product-title">Jem's Everyday Sneakers <span class="product-character">(Jeremy Atticus Finch)</span></h1>
+                <p class="product-price">$34</p>
+                <p class="price-description">Functional and reliable, representing Jem's youthful energy.</p>
+
+                <div class="product-actions">
+                    <button class="add-to-cart-btn" data-product="jem">Add to Cart</button>
+                </div>
+
+                <div class="product-details">
+                    <h3>Design Rationale</h3>
+                    <p>Jem's comfortable sneakers represent his youthful energy and transition from childhood innocence to adolescent understanding. The practical design reflects his active participation in neighborhood adventures and his growing awareness of Maycomb's complexities, particularly through his experiences with Boo Radley. The mid-range price point mirrors the Finch family's balanced approach to life—neither extravagant nor deprived—allowing Jem the freedom to explore while maintaining family values. These sneakers symbolize Jem's physical and emotional growth, with their flexible construction suggesting his adaptability as he confronts moral dilemmas and matures through hardship. The casual yet reliable nature of the shoes underscores Jem's position as the protective older brother who must balance youthful exuberance with emerging responsibility. The unpretentious design reveals his authentic character, free from the affectations that mark some of Maycomb's more superficial residents.</p>
+
+                    <div class="product-specs">
+                        <h4>Product Details</h4>
+                        <ul>
+                            <li><strong>Best for:</strong> Running, sports, school</li>
+                            <li><strong>Materials:</strong> Canvas, rubber sole</li>
+                            <li><strong>Style notes:</strong> Classic white with blue trim.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="back-to-shop">
+            <a href="shop.html" class="back-link">← Back to Collection</a>
+        </div>
+    </main>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal-overlay" id="cart-modal">
+        <div class="cart-modal">
+            <div class="cart-header">
+                <h3>Your Cart</h3>
+                <button class="close-cart" id="close-cart">&times;</button>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <p class="empty-cart">Your cart is empty</p>
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total: $<span id="cart-total">0.00</span></span>
+                </div>
+                <button class="checkout-btn" id="checkout-btn">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-text">
+                <p>&copy; 2025 Finch Footwear | Literary Analysis Project for English Class</p>
+                <p class="footer-reflection">
+                    "The one thing that doesn't abide by majority rule is a person's conscience."
+                    <br>— Atticus Finch, <em>To Kill a Mockingbird</em>
+                </p>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="about.html">About</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="scripts/modules/cart.js"></script>
+    <script src="scripts/modules/navigation.js"></script>
+    <script src="scripts/main.js"></script>
+</body>
+</html>

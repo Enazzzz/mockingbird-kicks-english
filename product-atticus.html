@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atticus's Classic Brogues - Finch Footwear</title>
+    <meta name="description" content="Atticus's classic brogues embody his unwavering integrity and moral compass.">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="site-nav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h2>Finch Footwear</h2>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="nav-link">Home</a>
+                <a href="shop.html" class="nav-link">Shop</a>
+                <a href="about.html" class="nav-link">About</a>
+                <div class="cart-icon" id="cart-icon">
+                    <span class="cart-count" id="cart-count">0</span>
+                    🛒
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="product-main">
+        <div class="product-container">
+            <div class="product-image-section">
+                <img src="https://images.unsplash.com/photo-1458253329476-1ebb8593a652?fit=crop&w=500&q=80" alt="Atticus's Classic Brogues" class="product-image"/>
+            </div>
+
+            <div class="product-info-section">
+                <h1 class="product-title">Atticus's Classic Brogues <span class="product-character">(Atticus Finch)</span></h1>
+                <p class="product-price">$64</p>
+                <p class="price-description">Modest yet high-quality, reflecting Atticus's values and social standing.</p>
+
+                <div class="product-actions">
+                    <button class="add-to-cart-btn" data-product="atticus">Add to Cart</button>
+                </div>
+
+                <div class="product-details">
+                    <h3>Design Rationale</h3>
+                    <p>Atticus Finch's classic brogue shoes embody his unwavering integrity and moral compass, serving as a visual metaphor for his role as Maycomb's conscience. The high-quality yet understated craftsmanship reflects his professional dignity as a lawyer and his commitment to justice, particularly evident in his defense of Tom Robinson despite community prejudice. Though modestly priced for his social standing, the shoes' durability suggests Atticus's steadfast character and his ability to endure personal attacks while maintaining his principles. These brogues symbolize his quiet strength and wisdom, qualities that inspire his children and challenge the town's entrenched biases. The traditional design alludes to Atticus's respect for established values while demonstrating his willingness to evolve and confront injustice. The polished yet unostentatious appearance mirrors his approach to morality—firm, principled, and devoid of self-righteousness.</p>
+
+                    <div class="product-specs">
+                        <h4>Product Details</h4>
+                        <ul>
+                            <li><strong>Best for:</strong> Work, courtroom appearances, daily life</li>
+                            <li><strong>Materials:</strong> Full-grain leather, durable stitching</li>
+                            <li><strong>Style notes:</strong> Unadorned, medium-brown finish.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="back-to-shop">
+            <a href="shop.html" class="back-link">← Back to Collection</a>
+        </div>
+    </main>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal-overlay" id="cart-modal">
+        <div class="cart-modal">
+            <div class="cart-header">
+                <h3>Your Cart</h3>
+                <button class="close-cart" id="close-cart">&times;</button>
+            </div>
+            <div class="cart-items" id="cart-items">
+                <p class="empty-cart">Your cart is empty</p>
+            </div>
+            <div class="cart-footer">
+                <div class="cart-total">
+                    <span>Total: $<span id="cart-total">0.00</span></span>
+                </div>
+                <button class="checkout-btn" id="checkout-btn">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <div class="footer-text">
+                <p>&copy; 2025 Finch Footwear | Literary Analysis Project for English Class</p>
+                <p class="footer-reflection">
+                    "The one thing that doesn't abide by majority rule is a person's conscience."
+                    <br>— Atticus Finch, <em>To Kill a Mockingbird</em>
+                </p>
+            </div>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="shop.html">Shop</a>
+                <a href="about.html">About</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="scripts/modules/cart.js"></script>
+    <script src="scripts/modules/navigation.js"></script>
+    <script src="scripts/main.js"></script>
+</body>
+</html>
